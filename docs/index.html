@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>후파의 Easy 오토워커 — 내려받기</title>
+<meta name="description" content="주제만 정하면 Claude가 유튜브 영상 한 편을 끝까지 만들어 주는 Windows 프로그램. 내려받기와 사용 방법.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#fbf6ee; --panel:#fffdf9; --line:#eadfcf; --ink:#2b211a; --dim:#7d6f62; --acc:#e8853a; --acc2:#d9652a; --ok:#1f9d61; --bad:#d9443a; --warn:#d98a12; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; word-break:keep-all; }
+  a { color:var(--acc2); }
+  .wrap { max-width:880px; margin:0 auto; padding:0 20px; }
+  header.hero { background:radial-gradient(900px 380px at 80% -10%, rgba(244,163,64,.35), transparent 70%), linear-gradient(180deg,#fff3e2,var(--bg)); border-bottom:1px solid var(--line); padding:54px 0 44px; text-align:center; }
+  .hero img { width:92px; height:92px; border-radius:22px; box-shadow:0 10px 26px rgba(217,101,42,.3); }
+  .hero h1 { font-size:34px; margin:16px 0 6px; letter-spacing:-.03em; }
+  .hero p.lead { font-size:17.5px; color:var(--dim); margin:0 auto 26px; max-width:560px; }
+  .dl { display:inline-flex; align-items:center; gap:10px; background:linear-gradient(135deg,#f4a340,var(--acc) 55%,var(--acc2)); color:#fff; font-weight:800; font-size:19px; padding:15px 34px; border-radius:16px; text-decoration:none; box-shadow:0 10px 24px rgba(217,101,42,.38); transition:transform .12s; }
+  .dl:hover { transform:translateY(-2px); }
+  .meta { margin-top:12px; font-size:13.5px; color:var(--dim); }
+  nav { position:sticky; top:0; background:rgba(251,246,238,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); z-index:5; }
+  nav .wrap { display:flex; gap:4px; overflow-x:auto; padding-top:8px; padding-bottom:8px; }
+  nav a { flex:none; text-decoration:none; color:var(--ink); font-size:14px; padding:5px 12px; border-radius:999px; }
+  nav a:hover { background:rgba(232,133,58,.14); }
+  section { padding:38px 0 6px; }
+  h2 { font-size:23px; margin:0 0 14px; letter-spacing:-.02em; display:flex; align-items:center; gap:10px; }
+  h2::before { content:""; width:8px; height:22px; border-radius:4px; background:var(--acc); }
+  h3 { font-size:17px; margin:22px 0 6px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin-bottom:12px; }
+  ol.steps { list-style:none; margin:0; padding:0; counter-reset:s; }
+  ol.steps li { counter-increment:s; position:relative; padding:14px 18px 14px 62px; background:var(--panel); border:1px solid var(--line); border-radius:16px; margin-bottom:10px; }
+  ol.steps li::before { content:counter(s); position:absolute; left:16px; top:14px; width:32px; height:32px; border-radius:50%; background:var(--acc); color:#fff; font-weight:800; display:grid; place-items:center; }
+  ol.steps b { display:block; font-size:16.5px; }
+  ol.steps span { color:var(--dim); font-size:14.5px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:640px) { .grid2 { grid-template-columns:1fr; } .hero h1 { font-size:27px; } }
+  ul { margin:6px 0; padding-left:20px; } li { margin:3px 0; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; font-size:15px; }
+  th, td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#f7eee0; font-size:13.5px; color:var(--dim); } tr:last-child td { border-bottom:none; }
+  .dot { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:7px; vertical-align:-1px; }
+  .n { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--acc); color:#fff; font-size:13px; font-weight:800; margin-right:6px; }
+  .note { background:#fff6e3; border:1px solid #f1d9a6; border-radius:14px; padding:12px 16px; font-size:14.5px; margin:12px 0; }
+  kbd { background:#fff; border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; padding:1px 7px; font:inherit; font-size:13.5px; }
+  footer { margin-top:44px; padding:26px 0 40px; border-top:1px solid var(--line); color:var(--dim); font-size:13.5px; text-align:center; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img src="icon.png" alt="">
+    <h1>후파의 Easy 오토워커</h1>
+    <p class="lead">주제만 정하면 Claude가 대본부터 썸네일까지, 유튜브 영상 한 편을 끝까지 만들어 줍니다.</p>
+    <a class="dl" href="https://github.com/limbj1218-cyber/easy-autoworker/releases/latest/download/EasyAutoworker-Setup.exe">⬇ Windows용 내려받기</a>
+    <div class="meta"><span id="ver">최신 버전</span> · Windows 10·11 (64비트) · 약 23MB</div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#need">준비물</a><a href="#install">설치</a><a href="#first">처음 설정</a><a href="#make">영상 만들기</a><a href="#lights">불빛의 뜻</a><a href="#resume">이어서 하기</a><a href="#update">업데이트</a><a href="#help">문제 해결</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="need">
+  <h2>준비물</h2>
+  <div class="grid2">
+    <div class="card"><b>PC</b><ul><li>Windows 10 또는 11, 64비트</li><li>인터넷 연결</li><li>Edge 또는 Chrome (Windows에 기본으로 있습니다)</li></ul></div>
+    <div class="card"><b>계정</b><ul><li>본인의 Claude 유료 구독</li><li>본인의 오토워커 계정과 구입한 스킬</li><li>CapCut (CapCut 초안 단계에 필요)</li></ul></div>
+  </div>
+  <p style="color:var(--dim);font-size:14.5px">Claude Code, Python, ffmpeg는 설치 과정에서 없는 것만 자동으로 깔립니다.</p>
+</section>
+
+<section id="install">
+  <h2>설치</h2>
+  <ol class="steps">
+    <li><b>설치 파일 받기</b><span>위의 「Windows용 내려받기」를 눌러 <code>EasyAutoworker-Setup.exe</code>를 받아 실행합니다.</span></li>
+    <li><b>보호 경고가 뜨면</b><span>"Windows의 PC 보호" 창에서 <kbd>추가 정보</kbd> → <kbd>실행</kbd>을 누릅니다.</span></li>
+    <li><b>설치 마치기</b><span>안내대로 「다음」을 누르면 됩니다. 관리자 권한은 필요 없고, 바탕화면에 아이콘이 생깁니다.</span></li>
+    <li><b>필요한 프로그램 설치</b><span>마지막 화면의 체크를 그대로 두면 검은 창이 열려 Claude Code·Python·ffmpeg 중 없는 것을 설치합니다. 창이 끝날 때까지 기다립니다.</span></li>
+    <li><b>실행</b><span>바탕화면의 「후파의 Easy 오토워커」 아이콘을 누릅니다.</span></li>
+  </ol>
+</section>
+
+<section id="first">
+  <h2>처음 설정 <small style="font-size:14px;color:var(--dim);font-weight:400">한 번만 하면 됩니다</small></h2>
+  <p>화면 <b>1쪽 · 준비</b>의 <span class="n">1</span><b>연결 상태</b> 칸에서 위에서부터 차례로 초록불을 만듭니다.</p>
+  <ol class="steps">
+    <li><b>작업 폴더 정하기</b><span>「폴더 바꾸기」를 눌러 영상이 쌓일 폴더를 고릅니다. 이미 오토워커 MCP를 세팅해 둔 폴더가 있으면 그 폴더를, 처음이면 새 폴더를 만들어 지정합니다.</span></li>
+    <li><b>Claude 로그인</b><span>「로그인」을 누르면 창이 열립니다. 안내에 따라 브라우저에서 본인 Claude 계정으로 로그인한 뒤 「다시 확인」을 누릅니다.</span></li>
+    <li><b>오토워커 연결</b><span>오토워커 사이트에서 받은 <b>연결 문구를 통째로</b> 복사해 칸에 붙여 넣고 「연결」을 누릅니다.</span></li>
+  </ol>
+  <div class="note">연결 문구에는 내 계정의 키가 들어 있습니다. 다른 사람에게 보여 주거나, 작업 폴더의 <code>.mcp.json</code> 파일을 공유하지 마세요.</div>
+  <p>세 줄이 모두 초록이 되면 이 칸은 한 줄 요약으로 접히고, 다음부터는 신경 쓸 일이 없습니다.</p>
+</section>
+
+<section id="make">
+  <h2>영상 만들기</h2>
+  <p>화면 맨 위의 <b>"지금 할 일"</b>이 다음에 무엇을 누를지 알려 줍니다.</p>
+
+  <h3>1쪽 · 준비</h3>
+  <div class="card">
+    <p style="margin:0 0 6px"><span class="n">2</span><b>내 스킬</b> — 가진 스킬 중 쓸 것을 고릅니다. 새로 샀으면 「새로 고침」, 더 사려면 「스킬샵 가기」.</p>
+    <p style="margin:0"><span class="n">3</span><b>무엇을 만들까요?</b> — 채널과 주제를 적고 「영상 만들기 시작」을 누릅니다. 모델은 기본값 Opus를 권합니다.</p>
+  </div>
+
+  <h3>2쪽 · 만들기</h3>
+  <div class="card">
+    <p style="margin:0 0 6px"><span class="n">4</span><b>만드는 중</b> — Claude와 대화하는 곳입니다.</p>
+    <ul>
+      <li>일하는 동안에는 <b>"진행 중입니다…"</b>와 지금 하는 일이 표시됩니다.</li>
+      <li>Claude가 물어보면 버튼을 고르고 <b>「답 보내기」</b>를 누릅니다. 아래 입력 칸에 직접 적어도 됩니다. (<kbd>Enter</kbd> 보내기, <kbd>Shift</kbd>+<kbd>Enter</kbd> 줄바꿈)</li>
+      <li>그림·영상·음성이 만들어지면 채팅창에 바로 뜹니다. 마음에 안 들면 옆의 <b>「수정 요청」</b>이나 <b>「다시 녹음 요청」</b>을 누르고 원하는 점을 적어 보냅니다.</li>
+      <li>「묻지 않고 진행」이 켜져 있으면 일일이 허락을 구하지 않습니다. 파일을 통째로 지우는 것 같은 위험한 명령은 켜져 있어도 반드시 묻습니다.</li>
+      <li>「멈춤」으로 언제든 세울 수 있습니다.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <p style="margin:0 0 6px"><span class="n">5</span><b>만든 영상</b> — 지금 만드는 영상의 결과물이 모입니다.</p>
+    <ul>
+      <li><b>제작 단계</b>: 대본 → 확인 → 음성 → 소재 → 편집·자막 → CapCut 프로젝트 → 썸네일 → 업로드 정보. 끝난 단계에 ✓가 붙고, 단계를 누르면 그 단계를 다시 하도록 요청합니다. (단계는 스킬에 따라 조금 다를 수 있습니다.)</li>
+      <li><b>음성</b>: ▶를 눌러 전체 또는 문단별로 들어 봅니다.</li>
+      <li><b>영상·썸네일·문서</b>: 그 자리에서 재생하고, 크게 보고, 읽습니다.</li>
+      <li>「이 영상 폴더 열기」로 파일이 있는 폴더를 엽니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="lights">
+  <h2>불빛과 버튼 색의 뜻</h2>
+  <table>
+    <tr><th style="width:38%">보이는 것</th><th>뜻</th></tr>
+    <tr><td><span class="dot" style="background:var(--ok)"></span>초록 깜빡임</td><td>Claude가 작업 중입니다. 기다리면 됩니다.</td></tr>
+    <tr><td><span class="dot" style="background:var(--warn)"></span>주황 깜빡임</td><td>내 답이 필요합니다. 채팅창의 질문에 답하세요.</td></tr>
+    <tr><td><span class="dot" style="background:var(--bad)"></span>빨강 깜빡임</td><td>문제가 생겼습니다. 채팅창의 빨간 글을 확인하세요.</td></tr>
+    <tr><td>초록으로 깜빡이는 버튼</td><td>「멈춘 곳부터 이어서 하기」 — 누르면 하던 작업을 잇습니다.</td></tr>
+    <tr><td>주황으로 깜빡이는 버튼</td><td>「허용」「답 보내기」 — 눌러야 다음으로 넘어갑니다.</td></tr>
+  </table>
+</section>
+
+<section id="resume">
+  <h2>멈췄다가 이어서 하기</h2>
+  <div class="card">
+    <p style="margin-top:0">창을 닫았거나 컴퓨터를 껐어도 하던 작업은 남아 있습니다.</p>
+    <ul>
+      <li>프로그램을 다시 켜면 가장 최근 작업이 열리고, 초록색 <b>「▶ 멈춘 곳부터 이어서 하기」</b> 버튼이 깜빡입니다. 누르면 Claude가 앞의 대화를 기억한 채로 이어 갑니다.</li>
+      <li>예전 영상을 다시 손보려면 <span class="n">5</span>에서 영상을 고르고 「이 영상 이어서 만들기」를 누릅니다.</li>
+      <li>작업 중에 창만 닫으면 작업은 뒤에서 계속 돌아갑니다. 아이콘을 다시 누르면 진행 상황이 보입니다.</li>
+      <li>아이콘을 여러 번 누르면 창이 여러 개 열립니다. 창마다 <b>서로 다른 영상</b>을 동시에 만들 수 있습니다. 같은 영상을 두 창에서 만들면 충돌합니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="update">
+  <h2>업데이트</h2>
+  <div class="card">
+    <ul style="margin:0">
+      <li>새 버전이 나오면 화면 오른쪽 아래에 알림이 뜹니다. <b>「지금 업데이트」</b>를 누르면 받아서 설치하고 화면이 저절로 새로 열립니다. 보통 10초쯤 걸립니다.</li>
+      <li>현재 버전은 화면 맨 위 제목 옆에 있습니다. 누르면 새 버전이 있는지 바로 확인합니다.</li>
+      <li>연결과 작업 기록은 그대로 남습니다. 영상을 만드는 중에는 업데이트되지 않습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="help">
+  <h2>문제가 생겼을 때</h2>
+  <table>
+    <tr><th style="width:38%">증상</th><th>해결</th></tr>
+    <tr><td>설치할 때 "Windows의 PC 보호" 경고</td><td><kbd>추가 정보</kbd> → <kbd>실행</kbd>을 누릅니다.</td></tr>
+    <tr><td>Claude Code·Python·ffmpeg가 빨간불</td><td><span class="n">1</span>의 「필요한 프로그램 자동 설치」를 누르고, 창이 끝나면 「다시 확인」.</td></tr>
+    <tr><td>로그인이 빨간불</td><td>「로그인」을 눌러 다시 로그인한 뒤 「다시 확인」.</td></tr>
+    <tr><td>오토워커가 "연결 안 됨"</td><td>오토워커 사이트에서 연결 문구를 새로 받아 붙여 넣습니다. 문구를 새로 발급하면 예전 문구는 쓸 수 없게 됩니다.</td></tr>
+    <tr><td>산 스킬이 목록에 없음</td><td><span class="n">2</span>의 「새로 고침」을 누릅니다.</td></tr>
+    <tr><td>작업이 중간에 멈춤</td><td>Claude 사용량 한도에 닿았을 수 있습니다. 한도가 풀린 뒤 「멈춘 곳부터 이어서 하기」를 누릅니다.</td></tr>
+    <tr><td>업데이트 뒤 화면이 그대로</td><td>창을 닫고 바탕화면 아이콘으로 다시 켭니다.</td></tr>
+    <tr><td>아이콘을 눌러도 창이 안 뜸</td><td>잠시 기다렸다 한 번 더 누릅니다. 그래도 안 되면 PC를 다시 시작합니다.</td></tr>
+  </table>
+
+  <h3>알아 둘 점</h3>
+  <ul>
+    <li>이 프로그램은 내 PC에 설치된 Claude Code를 실행합니다. Claude 사용량은 <b>본인 구독</b>에서 쓰이고, 음성·AI 그림처럼 오토워커 서비스를 쓰는 단계는 <b>본인 오토워커 크레딧</b>이 듭니다.</li>
+    <li>로그인 정보와 비밀번호는 이 프로그램이 다루지 않습니다. 로그인은 Claude가 여는 창에서 직접 합니다.</li>
+    <li>창을 여러 개 띄워 동시에 만들면 사용량이 그만큼 빨리 줄어듭니다.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer><div class="wrap">후파의 Easy 오토워커 · <a href="https://github.com/limbj1218-cyber/easy-autoworker/releases">지난 버전 보기</a></div></footer>
+
+<script>
+// 최신 버전 번호를 GitHub 에서 받아 버튼 아래에 적는다(실패하면 "최신 버전" 그대로).
+fetch('https://api.github.com/repos/limbj1218-cyber/easy-autoworker/releases/latest')
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (j) { if (j && /^v?\d+\.\d+\.\d+$/.test(j.tag_name)) document.getElementById('ver').textContent = '최신 버전 ' + j.tag_name.replace(/^v?/, 'v'); })
+  .catch(function () {});
+</script>
+</body>
+</html>
