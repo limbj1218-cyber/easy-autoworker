@@ -75,7 +75,7 @@
 </header>
 
 <nav><div class="wrap">
-  <a href="#need">준비물</a><a href="#install">설치</a><a href="#look">한눈에 보기</a><a href="#first">① 연결</a><a href="#pick">②③ 스킬·주제</a><a href="#make">④ 만드는 중</a><a href="#result">⑤ 만든 영상</a><a href="#lights">불빛의 뜻</a><a href="#resume">이어서 하기</a><a href="#more">여러 창·알림</a><a href="#update">업데이트</a><a href="#help">문제 해결</a>
+  <a href="#need">준비물</a><a href="#install">설치</a><a href="#look">한눈에 보기</a><a href="#connect">① 연결</a><a href="#pick">②③ 스킬·주제</a><a href="#make">④ 만드는 중</a><a href="#result">⑤ 만든 영상</a><a href="#resume">이어서 하기</a><a href="#more">여러 창·업데이트</a><a href="#faq">막혔을 때</a>
 </div></nav>
 
 <main class="wrap">
@@ -125,7 +125,7 @@
   </figure>
 </section>
 
-<section id="first">
+<section id="connect">
   <h2><span class="n">1</span>연결 — 처음 한 번만</h2>
   <p>처음 켜면 <b>① 연결 상태</b>에 빨간 항목이 보입니다. 위에서부터 하나씩 초록으로 바꾸면 준비가 끝납니다.</p>
   <figure class="narrow">
@@ -269,18 +269,6 @@
   </ul>
 </section>
 
-<section id="lights">
-  <h2>불빛과 버튼 색의 뜻</h2>
-  <table>
-    <tr><th style="width:38%">보이는 것</th><th>뜻</th></tr>
-    <tr><td><span class="dot" style="background:var(--ok)"></span>초록 깜빡임</td><td>Claude가 작업 중입니다. 기다리면 됩니다.</td></tr>
-    <tr><td><span class="dot" style="background:var(--warn)"></span>주황 깜빡임</td><td>내 답이 필요합니다. 채팅창의 질문에 답하세요.</td></tr>
-    <tr><td><span class="dot" style="background:var(--bad)"></span>빨강 깜빡임</td><td>문제가 생겼습니다. 채팅창의 빨간 글을 확인하세요.</td></tr>
-    <tr><td>초록으로 깜빡이는 버튼</td><td>「멈춘 곳부터 이어서 하기」 — 누르면 하던 작업을 잇습니다.</td></tr>
-    <tr><td>주황으로 깜빡이는 버튼</td><td>「허용」「답 보내기」 — 눌러야 다음으로 넘어갑니다.</td></tr>
-  </table>
-</section>
-
 <section id="resume">
   <h2>멈췄을 때 이어서 하기</h2>
   <p>프로그램을 껐다 켰거나, Claude 사용량 한도가 차서 멈췄거나, 「멈춤」을 누른 뒤에도 <b>같은 대화를 그대로 이어서</b> 할 수 있습니다.</p>
@@ -296,7 +284,7 @@
 </section>
 
 <section id="more">
-  <h2>여러 창 · 알림</h2>
+  <h2>여러 창 · 알림 · 업데이트</h2>
   <h3>영상 여러 편을 동시에</h3>
   <p>프로그램을 <b>여러 번 실행</b>하면 창마다 다른 영상을 만들 수 있습니다(Mac은 <kbd>⌘</kbd>+<kbd>N</kbd>으로 새 창).</p>
   <ul>
@@ -315,10 +303,7 @@
     </figure>
   </div>
   <p>창을 내려 두었을 때도 알 수 있게 컴퓨터 알림으로도 알려 줍니다. Mac은 처음에 알림을 허용할지 물으면 <b>허용</b>해 두세요.</p>
-  </section>
-
-<section id="update">
-  <h2>업데이트</h2>
+  <h3>업데이트</h3>
   <div class="card">
     <ul style="margin:0">
       <li>새 버전이 나오면 화면 오른쪽 아래에 알림이 뜹니다. <b>「지금 업데이트」</b>를 누르면 받아서 설치하고 화면이 저절로 새로 열립니다. 보통 10초쯤 걸립니다.</li>
@@ -328,21 +313,20 @@
   </div>
 </section>
 
-<section id="help">
-  <h2>문제가 생겼을 때</h2>
-  <table>
-    <tr><th style="width:38%">증상</th><th>해결</th></tr>
-    <tr><td>설치할 때 "Windows의 PC 보호" 경고</td><td><kbd>추가 정보</kbd> → <kbd>실행</kbd>을 누릅니다.</td></tr>
-    <tr><td>Claude Code·Python·ffmpeg가 빨간불</td><td><span class="n">1</span>의 「필요한 프로그램 자동 설치」를 누르고, 창이 끝나면 「다시 확인」.</td></tr>
-    <tr><td>로그인이 빨간불</td><td>「로그인」을 눌러 다시 로그인한 뒤 「다시 확인」.</td></tr>
-    <tr><td>오토워커가 "연결 안 됨"</td><td>오토워커 사이트에서 연결 문구를 새로 받아 붙여 넣습니다. 문구를 새로 발급하면 예전 문구는 쓸 수 없게 됩니다.</td></tr>
-    <tr><td>산 스킬이 목록에 없음</td><td><span class="n">2</span>의 「새로 고침」을 누릅니다.</td></tr>
-    <tr><td>작업이 중간에 멈춤</td><td>Claude 사용량 한도에 닿았을 수 있습니다. 한도가 풀린 뒤 「멈춘 곳부터 이어서 하기」를 누릅니다.</td></tr>
-    <tr><td>한참 동안 아무 변화가 없음</td><td>「진행 중입니다…」의 시간이 올라가고 있으면 일하는 중입니다. 노란 질문 상자가 떠 있지 않은지 대화를 끝까지 내려 확인하세요.</td></tr>
-    <tr><td>CapCut에 프로젝트가 안 보임</td><td>CapCut을 한 번 실행해 초안 폴더를 만든 뒤, 입력 칸에 “캡컷 초안을 다시 넣어 줘”라고 적습니다.</td></tr>
-    <tr><td>업데이트 뒤 화면이 그대로</td><td>창을 닫고 바탕화면 아이콘으로 다시 켭니다.</td></tr>
-    <tr><td>아이콘을 눌러도 창이 안 뜸</td><td>잠시 기다렸다 한 번 더 누릅니다. 그래도 안 되면 PC를 다시 시작합니다.</td></tr>
-  </table>
+<section id="faq">
+  <h2>막혔을 때</h2>
+  <div class="tw"><table>
+    <tr><th>증상</th><th>해 볼 것</th></tr>
+    <tr><td>설치할 때 “Windows의 PC 보호” 경고</td><td><kbd>추가 정보</kbd> → <kbd>실행</kbd>을 누릅니다.</td></tr>
+    <tr><td>①에 빨간 항목이 그대로다</td><td>설치·로그인 창이 완전히 끝난 뒤 <b>「다시 확인」</b>을 누릅니다. 그래도 빨강이면 프로그램을 껐다 켭니다.</td></tr>
+    <tr><td>오토워커가 「연결 문구가 만료됐습니다」</td><td>오토워커 사이트에서 연결 문구를 새로 복사해 「연결 문구 다시 넣기」에 붙여 넣습니다.</td></tr>
+    <tr><td>② 스킬 목록이 비어 있다</td><td>①이 모두 초록인지 확인하고 「새로 고침」. 산 스킬이 없으면 「스킬샵 가기」.</td></tr>
+    <tr><td>한참 동안 아무 변화가 없다</td><td>「진행 중입니다…」의 시간이 올라가고 있으면 일하는 중입니다. 노란 상자가 떠 있지 않은지 대화를 끝까지 내려 확인하세요.</td></tr>
+    <tr><td>사용량 한도로 멈췄다</td><td>안내된 시각이 지난 뒤 「멈춘 곳부터 이어서 하기」.</td></tr>
+    <tr><td>결과물이 마음에 안 든다</td><td>「수정 요청」·「다시 녹음 요청」을 쓰거나, 입력 칸에 원하는 것을 구체적으로 적습니다.</td></tr>
+    <tr><td>CapCut에 프로젝트가 안 보인다</td><td>CapCut을 한 번 실행해 초안 폴더를 만든 뒤, 입력 칸에 “캡컷 초안을 다시 넣어 줘”라고 적습니다.</td></tr>
+    <tr><td>Mac에서 앱이 안 열린다</td><td><b>시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기</b>. 예전 macOS는 앱을 우클릭 → 열기.</td></tr>
+  </table></div>
 
   <h3>알아 둘 점</h3>
   <ul>
