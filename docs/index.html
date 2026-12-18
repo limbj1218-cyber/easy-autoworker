@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>후파의 Easy 오토워커 — 내려받기</title>
-<meta name="description" content="주제만 정하면 Claude가 유튜브 영상 한 편을 끝까지 만들어 주는 Windows 프로그램. 내려받기와 사용 방법.">
+<meta name="description" content="주제만 정하면 Claude가 유튜브 영상 한 편을 끝까지 만들어 주는 Windows·Mac 프로그램. 내려받기와 사용 방법.">
 <link rel="icon" href="icon.png">
 <style>
   :root { --bg:#fbf6ee; --panel:#fffdf9; --line:#eadfcf; --ink:#2b211a; --dim:#7d6f62; --acc:#e8853a; --acc2:#d9652a; --ok:#1f9d61; --bad:#d9443a; --warn:#d98a12; }
@@ -18,7 +18,9 @@
   .hero p.lead { font-size:17.5px; color:var(--dim); margin:0 auto 26px; max-width:560px; }
   .dl { display:inline-flex; align-items:center; gap:10px; background:linear-gradient(135deg,#f4a340,var(--acc) 55%,var(--acc2)); color:#fff; font-weight:800; font-size:19px; padding:15px 34px; border-radius:16px; text-decoration:none; box-shadow:0 10px 24px rgba(217,101,42,.38); transition:transform .12s; }
   .dl:hover { transform:translateY(-2px); }
-  .meta { margin-top:12px; font-size:13.5px; color:var(--dim); }
+  .dls { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .dl.mac { background:linear-gradient(135deg,#5b5148,#2f2925); box-shadow:0 10px 24px rgba(60,45,35,.3); }
+  .meta { margin-top:12px; font-size:13.5px; color:var(--dim); line-height:1.7; }
   nav { position:sticky; top:0; background:rgba(251,246,238,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); z-index:5; }
   nav .wrap { display:flex; gap:4px; overflow-x:auto; padding-top:8px; padding-bottom:8px; }
   nav a { flex:none; text-decoration:none; color:var(--ink); font-size:14px; padding:5px 12px; border-radius:999px; }
@@ -53,8 +55,11 @@
     <img src="icon.png" alt="">
     <h1>후파의 Easy 오토워커</h1>
     <p class="lead">주제만 정하면 Claude가 대본부터 썸네일까지, 유튜브 영상 한 편을 끝까지 만들어 줍니다.</p>
-    <a class="dl" href="https://github.com/limbj1218-cyber/easy-autoworker/releases/latest/download/EasyAutoworker-Setup.exe">⬇ Windows용 내려받기</a>
-    <div class="meta"><span id="ver">최신 버전</span> · Windows 10·11 (64비트) · 약 23MB</div>
+    <div class="dls">
+      <a class="dl" href="https://github.com/limbj1218-cyber/easy-autoworker/releases/latest/download/EasyAutoworker-Setup.exe">⬇ Windows용 내려받기</a>
+      <a class="dl mac" href="https://github.com/limbj1218-cyber/easy-autoworker/releases/latest/download/EasyAutoworker-macOS.dmg">⬇ Mac용 내려받기</a>
+    </div>
+    <div class="meta"><span id="ver">최신 버전</span><br>Windows 10·11 (64비트) · 약 23MB &nbsp;|&nbsp; macOS 13.5 이상 (Apple 칩·Intel) · 약 58MB</div>
   </div>
 </header>
 
@@ -67,7 +72,7 @@
 <section id="need">
   <h2>준비물</h2>
   <div class="grid2">
-    <div class="card"><b>PC</b><ul><li>Windows 10 또는 11, 64비트</li><li>인터넷 연결</li><li>Edge 또는 Chrome (Windows에 기본으로 있습니다)</li></ul></div>
+    <div class="card"><b>PC</b><ul><li>Windows 10 또는 11, 64비트<br>(Edge 또는 Chrome 필요 — Windows에 기본으로 있습니다)</li><li>또는 Mac: macOS 13.5 이상, Apple 칩·Intel 모두</li><li>인터넷 연결</li></ul></div>
     <div class="card"><b>계정</b><ul><li>본인의 Claude 유료 구독</li><li>본인의 오토워커 계정과 구입한 스킬</li><li>CapCut (CapCut 초안 단계에 필요)</li></ul></div>
   </div>
   <p style="color:var(--dim);font-size:14.5px">Claude Code, Python, ffmpeg는 설치 과정에서 없는 것만 자동으로 깔립니다.</p>
@@ -75,12 +80,20 @@
 
 <section id="install">
   <h2>설치</h2>
+  <h3>Windows</h3>
   <ol class="steps">
     <li><b>설치 파일 받기</b><span>위의 「Windows용 내려받기」를 눌러 <code>EasyAutoworker-Setup.exe</code>를 받아 실행합니다.</span></li>
     <li><b>보호 경고가 뜨면</b><span>"Windows의 PC 보호" 창에서 <kbd>추가 정보</kbd> → <kbd>실행</kbd>을 누릅니다.</span></li>
     <li><b>설치 마치기</b><span>안내대로 「다음」을 누르면 됩니다. 관리자 권한은 필요 없고, 바탕화면에 아이콘이 생깁니다.</span></li>
     <li><b>필요한 프로그램 설치</b><span>마지막 화면의 체크를 그대로 두면 검은 창이 열려 Claude Code·Python·ffmpeg 중 없는 것을 설치합니다. 창이 끝날 때까지 기다립니다.</span></li>
     <li><b>실행</b><span>바탕화면의 「후파의 Easy 오토워커」 아이콘을 누릅니다.</span></li>
+  </ol>
+  <h3>Mac</h3>
+  <ol class="steps">
+    <li><b>설치 파일 받기</b><span>위의 「Mac용 내려받기」를 눌러 <code>EasyAutoworker-macOS.dmg</code>를 받아 엽니다.</span></li>
+    <li><b>응용 프로그램 폴더로 옮기기</b><span>열린 창에서 EasyAutoworker 아이콘을 옆의 Applications 폴더로 끌어다 놓습니다. 여기로 옮겨야 자동 업데이트가 됩니다.</span></li>
+    <li><b>처음 열 때 경고가 뜨면</b><span>"확인되지 않은 개발자" 경고가 뜨면 닫고, <kbd>시스템 설정</kbd> → <kbd>개인정보 보호 및 보안</kbd> 아래쪽의 <kbd>그래도 열기</kbd>를 누릅니다. (예전 macOS는 아이콘을 우클릭 → <kbd>열기</kbd>)</span></li>
+    <li><b>필요한 프로그램 설치</b><span>앱의 ① 연결 상태에서 「필요한 프로그램 자동 설치」를 누르면 터미널이 열려 Claude Code·Python·ffmpeg 중 없는 것을 설치합니다. Mac 암호를 물으면 입력합니다(글자가 보이지 않아도 정상입니다).</span></li>
   </ol>
 </section>
 
